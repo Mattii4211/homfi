@@ -32,11 +32,11 @@ class Homfi
 
             try {
                 $content = $this->curl($url);
-            } catch (RuntimeException $e) {
+            } catch (Throwable $e) {
                 // $this->logger->error('cURL initialization failed: ' . $e->getMessage());
                 $content = false;
             }
-            
+
             if ($content === false) {
                 if ($attempt === self::ATTEMPT_COUNT) {
                     // $logger->error('Maximum retry attempts reached. HTTP request failed.');
